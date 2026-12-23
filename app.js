@@ -7,7 +7,7 @@
   const fontLink = document.createElement('link');
   fontLink.rel = 'stylesheet';
   fontLink.href =
-    'https://googleapis.com';
+   'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap'; 
   document.head.appendChild(fontLink);
 
   const styleEl = document.createElement('style');
@@ -768,7 +768,7 @@
           'You are a supportive companion, not a therapist. If ' + name + ' expresses severe crisis or self-harm intent, drop any teasing/gruff tone, respond with immediate warmth, and point them to AuraCare Crisis Support helplines (1199 / +254 722 178 177).';
 
         const res = await fetch(
-          'https://googleapis.com' +
+          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' +
             encodeURIComponent(state.apiKey.trim()),
           {
             method: 'POST',
@@ -965,7 +965,15 @@
           '</div>'
         : '';
 
-    const modalHtml =
+  function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+     const modalHtml =
       state.dailyLetter && state.letterOpen
         ? '<div class="modal-backdrop" id="letter-backdrop">' +
             '<div class="letter-stage" onclick="event.stopPropagation()">' +
